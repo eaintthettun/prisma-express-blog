@@ -65,7 +65,6 @@ exports.toggleFollow=async(req,res)=>{
     const authorToFollowId = parseInt(req.body.authorToFollowId); //you will get this id from fetch() in layout.ejs
     const currentUserId = req.session.userId; // Assuming you store user ID in session
 
-    console.log("currentUserId:",currentUserId,",authorToFollowId:",authorToFollowId);
     try {
         // Check if already following
         const existingFollow = await prisma.userFollow.findUnique({
@@ -87,7 +86,10 @@ exports.toggleFollow=async(req,res)=>{
                     },
                 },
             });
-            res.json({ followed: false });
+            const count = await prisma.userFollow.count({
+                where: { followingId: authorToFollowId }
+              });
+            res.json({ followersCount:count,followed: false });
         } else {
             // Follow
             await prisma.userFollow.create({
@@ -95,8 +97,14 @@ exports.toggleFollow=async(req,res)=>{
                     followerId: currentUserId,
                     followingId: authorToFollowId,
                 },
+                include:{
+                    follower:true
+                }
             });
-            res.json({followed:true});
+           const count = await prisma.userFollow.count({
+                where: { followingId: authorToFollowId }
+              });
+            res.json({ followersCount:count,followed: true });
         }
     } catch (error) {
         console.error('Error toggling follow:', error);
@@ -157,6 +165,7 @@ exports.showProfile=async (req,res)=>{
         }
     });
     res.render('user/profile',{profileUser,currentUser,getReadTime:res.locals.getReadTime,
+        followersCount:profileUser.followers.length
     });
 }
 

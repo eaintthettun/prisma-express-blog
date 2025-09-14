@@ -25,7 +25,7 @@
                                         class="btn btn-md btn-outline-secondary rounded-pill"
                                         style="margin: 24px;">
                                     <i class="bi bi-person-plus"></i>
-                                    Follow
+                                    Follow Author
                                 </button>
                             </form>
                         <% }else{%>
@@ -41,7 +41,7 @@
                                                 data-author-name="<%= profileUser.name %>"
                                                 style="padding:7px 12px;">
                                                 <i class="<%= isFollowing ? 'bi-person-dash' : 'bi-person-plus' %>"></i>
-                                                <%= isFollowing ? 'Following' : 'Follow' %>
+                                                <%= isFollowing ? 'Following' : 'Follow Author' %>
                                             </button>
                                     </div>
                                 <%}%>
@@ -63,12 +63,10 @@
                         <span class="stat-label">Posts</span>
                     </div>
                     <div class="stat-item me-4">
-                        <span class="stat-number">
-                            <%= profileUser._count.followers >= 1000000 ? (profileUser._count.followers / 1000000).toFixed(1) + 'M' :
-                                profileUser._count.followers >= 1000 ? (profileUser._count.followers / 1000).toFixed(1) + 'K' :
-                                profileUser._count.followers %>
+                        <span class="followers-count">
+                            <span class="stat-number"><%= followersCount || 0 %></span> 
+                            <span class="stat-label">Followers</span>
                         </span>
-                        <span class="stat-label">Followers</span>
                     </div>
                     <div class="stat-item me-4">
                         <span class="stat-number">

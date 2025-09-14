@@ -54,22 +54,31 @@ document.addEventListener('DOMContentLoaded', function() {
                               body: JSON.stringify({ authorToFollowId: authorId })
                           });
                           if (response.status === 401) {
-                              const result = await response.json();
-                              alert(result.error); // ✅ Show "You must be logged in to follow topics."
+                              const data = await response.json();
+                              alert(data.error); // ✅ Show "You must be logged in to follow topics."
                               return;
                           }
-                          const result = await response.json();
-                          if (result.followed) {
+                          const data = await response.json();
+                          if (data.followed) {
                               this.classList.remove('btn-secondary');
                               this.classList.add('btn-outline-secondary');
                               this.innerHTML = `<i class="bi-person-plus"></i> Following`;
                               alert(`You followed user ${authorName}`);
-                          } else if(!result.followed) {
+                          } else if(!data.followed) {
                               this.classList.remove('btn-outline-secondary');
                               this.classList.add('btn-secondary');
                               this.innerHTML = `<i class="bi-person-plus"></i> Follow`;
                               alert(`You unfollowed user ${authorName}`);
                           }
+
+                          const followersCountEl = document.querySelector('.followers-count');
+                          if (followersCountEl) {
+                            followersCountEl.innerHTML = `
+                              <span class="stat-number">${data.followersCount || 0}</span> 
+                              <span class="stat-label">Followers</span>
+                            `;
+                          }
+
                       } catch (error) {
                           console.error('Follow error:', error);
                           alert('Something went wrong.');

@@ -254,12 +254,12 @@ exports.toggleFollow=async(req,res)=>{
                 where: {
                   userId_categoryId: {
                     userId: currentUserId,
-                    topicId: topicToFollowId,
+                    categoryId: topicToFollowId,
                   },
                 },
               });
               const count = await prisma.category.count({
-                where: { categoryId: topicToFollowId }
+                where: { id: topicToFollowId }
               });
               res.json({ followed: false, followersCount: count });
             } else {

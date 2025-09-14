@@ -216,7 +216,7 @@ Pull requests are welcome! If you’d like to contribute, please fork the reposi
 <table>
   <tr>
     <td><img src="home.PNG" width="250"/>Home page</td>
-    <td><img src="create-post.PNG" width="250"/></td>
+    <td><img src="create-post.PNG" width="250"/>Create Post page</td>
     <td><img src="all-posts.PNG" width="250"/>All Posts page</td>
   </tr>
   <tr>
