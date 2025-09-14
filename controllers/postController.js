@@ -1,7 +1,6 @@
 const {PrismaClient}=require('@prisma/client');
 const prisma=new PrismaClient();
 const getPostsQuery = require('../utils/getPosts');
-const { response } = require('express');
 
 //to write 1000 views as 1k
 function formatViewCount(count) {

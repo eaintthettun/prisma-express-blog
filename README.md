@@ -1,6 +1,6 @@
 # 📝 Blog Website using Prisma and Express
 
-This is a full-featured blogging platform built with **Express.js**, **Prisma**, and **EJS** — inspired by Medium.com. Users can register, login, write posts, follow topics, and view personalized feeds.
+This is a full-featured blogging platform built with **Express.js**, **Prisma**, **EJS** and **Postgresql** — inspired by Medium.com. Users can register, login, write posts, follow topics, and view personalized feeds.
 
 ---
 
@@ -55,6 +55,20 @@ This is a full-featured blogging platform built with **Express.js**, **Prisma**,
 
 ---
 
+## Security Improvements
+
+- Passwords are securely hashed using **bcryptjs** to protect user credentials.
+
+## User experience
+
+- Sessions are stored in the PostgreSQL database using `express-session`, allowing users to stay logged in even if the server restarts, improving user experience and reliability.
+
+## Future Enhancements / Roadmap
+
+- Trending Today(Posts)
+- Editor's picks today(Post)
+- You might also like(Post)
+
 ## 🧰 Tech Stack
 
 - **Backend**: Express.js (v5)
@@ -71,7 +85,7 @@ This is a full-featured blogging platform built with **Express.js**, **Prisma**,
 
 ## 📦 Project Structure
 
-![alt text](image-1.png)
+![alt text](project structure.PNG)
 
 ---
 
@@ -199,7 +213,18 @@ Pull requests are welcome! If you’d like to contribute, please fork the reposi
 
 ## 📸 Screenshots
 
----![alt text](image.png)
+<table>
+  <tr>
+    <td><img src="home.PNG" width="250"/>Home page</td>
+    <td><img src="create-post.PNG" width="250"/></td>
+    <td><img src="all-posts.PNG" width="250"/>All Posts page</td>
+  </tr>
+  <tr>
+    <td><img src="post-details.PNG" width="250"/>Post details page</td>
+    <td><img src="all-topics.PNG" width="250"/>All topics page</td>
+    <td><img src="topic-page.PNG" width="250"/>Topic page</td>
+  </tr>
+</table>
 
 ## 📜 License
 
