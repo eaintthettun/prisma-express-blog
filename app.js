@@ -72,7 +72,6 @@ app.use(async(req,res,next)=>{
         }
     });
 
-    // Fetch the current user if logged in and store in res.locals
     if (req.session.userId) {
         try {
             const user = await prisma.user.findUnique({
