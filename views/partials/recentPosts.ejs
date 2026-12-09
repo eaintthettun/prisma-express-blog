@@ -1,0 +1,41 @@
+<section class="recent-posts-section">
+    <div class="section-header">
+        <h2 class="mt-4">Recent Posts</h2>
+        <a href="/posts" class="view-all-link mt-4">View All Posts &rarr;</a>
+    </div>
+
+    <div class="recent-posts-grid">
+        <% if (recentPosts && recentPosts.length > 0) { %>
+            <% recentPosts.forEach(post => { %>
+                <div class="post-card">
+                    <div class="post-card-image-row">
+                        <% if (post.imageUrl) { %>
+                            <a href="/posts/<%= post.id %>">
+                                <img src="<%= post.imageUrl %>" alt="<%= post.title %>" class="post-card-image">
+                            </a>
+                        <% } else { %>
+                            <a href="/posts/<%= post.id %>">
+                                <img src="/images/default-post-image.jpg" alt="Default Post Image" class="post-card-image">
+                            </a>
+                        <% } %>
+                    </div> 
+                    <div class="post-card-content-row">
+                        <small class="post-category">
+                            <a href="/topics/<%= post.category.slug %>" class="category-pill-link">
+                                <%= post.category.name %>
+                            </a>
+                        </small>
+                        <h3><a href="/posts/<%= post.id %>"><%= post.title %></a></h3>
+
+                        <% if (post.subtitle) { %> <p><%= post.subtitle %></p> <% } %>
+                        
+                        <%- include('../partials/authorInfoBar',{ post, currentUser,getReadTime }) %>
+
+                    </div> <!--end post card content row-->
+                </div> <!--end post card-->
+             <% }) %>  <!--end recentPosts.forEach -->
+        <% } else { %>
+            <p class="no-posts-message">No recent posts to display yet. Check back soon!</p>
+        <% } %>
+    </div> <!--end recent post grid-->
+</section>

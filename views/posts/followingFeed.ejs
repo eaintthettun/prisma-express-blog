@@ -1,0 +1,18 @@
+<%- include('allPosts',
+     {
+        posts,
+        currentPage,
+        totalPages,
+        hasNextPage,
+        hasPreviousPage,
+        nextPage,
+        previousPage,
+        getReadTime,
+        currentUser,
+        followedTopics, //for scroll bar
+        followedCategories, //for scroll bar
+        feedTitle,
+        feedDescription,
+        activeTab,
+        isFollowingFeed //if true,show 'you haven't followed any authors or topics yet' in allPosts.ejs
+}) %>
