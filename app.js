@@ -17,6 +17,12 @@ const flash = require('connect-flash');
 const PrismaSessionStore=require('./utils/PrismaSessionStore.js')
 
 dotenv.config();
+//add cors policy to allow requests from frontend
+const cors = require('cors');
+app.use(cors({
+    origin: 'http://localhost:5000', // Replace with your frontend URL
+    credentials: true
+}));
 app.set('view engine','ejs');
 app.set('views',path.join(__dirname,"views")); 
 app.use(express.json());
