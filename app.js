@@ -17,12 +17,6 @@ const flash = require('connect-flash');
 const PrismaSessionStore=require('./utils/PrismaSessionStore.js')
 
 dotenv.config();
-//add cors policy to allow requests from frontend
-const cors = require('cors');
-app.use(cors({
-    origin: 'http://localhost:5000', // Replace with your frontend URL
-    credentials: true
-}));
 app.set('view engine','ejs');
 app.set('views',path.join(__dirname,"views")); 
 app.use(express.json());
@@ -105,6 +99,23 @@ app.use('/auth',authRoutes);
 app.use('/posts',postRoutes); //only write posts when only login
 app.use('/comments',commentRoutes);
 app.use('/topics',topicRoutes);
+
+// Fetch the location list server-side so the browser does not need
+// cross-origin access to countriesnow.space.
+app.get('/api/locations/countries', async (req, res) => {
+    try {
+        const response = await fetch('https://countriesnow.space/api/v0.1/countries');
+        if (!response.ok) {
+            return res.status(502).json({ error: 'Could not load countries right now.' });
+        }
+
+        const result = await response.json();
+        return res.json(result);
+    } catch (error) {
+        console.error('Failed to fetch countries:', error);
+        return res.status(502).json({ error: 'Could not load countries right now.' });
+    }
+});
 
 app.get('/', async (req, res) => {
     const featuredPost = await prisma.post.findUnique(

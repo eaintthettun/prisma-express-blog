@@ -491,11 +491,12 @@ exports.showEditForm=async(req,res)=>{
 
 exports.updatePost=async(req,res)=>{
     const {title,content}=req.body;
-    await prisma.post.update({
+    const updatedPost=await prisma.post.update({
         where:{id:parseInt(req.params.id)}, //condition
         data:{title,content} //form data
     });
-    res.redirect('/posts');
+    //here, I want to redirect to post details page after update,
+    res.redirect('/posts/' + updatedPost.id);
 }
 
 exports.deletePost=async(req,res)=>{
