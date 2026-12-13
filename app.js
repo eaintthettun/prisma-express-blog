@@ -118,9 +118,10 @@ app.get('/api/locations/countries', async (req, res) => {
 });
 
 app.get('/', async (req, res) => {
-    const featuredPost = await prisma.post.findUnique(
+    const featuredPost = await prisma.post.findFirst(
         {
-            where: { id: 36 },
+            where: { featured: true },
+            orderBy: { createdAt: 'desc' },
             include: {
                 author: {
                     include: {
@@ -148,6 +149,7 @@ app.get('/', async (req, res) => {
     );
 
     const recentPosts = await prisma.post.findMany({
+        where: featuredPost ? { id: { not: featuredPost.id } } : undefined,
         orderBy:
             { createdAt: 'desc' },
         take: 2,

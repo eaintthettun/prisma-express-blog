@@ -176,7 +176,7 @@ exports.showRegister=async(_,res)=>{
 }
 
 exports.register=async (req,res)=>{
-    const {name,email,password,profilePictureUrl,title,bio,githubUrl,twitterUrl,linkedinUrl}=req.body;
+    const {name,email,password,profilePictureUrl,bio,githubUrl,twitterUrl,linkedinUrl}=req.body;
     try{
         //check user by email
         const existingUser=await prisma.user.findUnique({
@@ -193,7 +193,7 @@ exports.register=async (req,res)=>{
         //create new user
         await prisma.user.create({
             data:{name,email,password:hashedPassword,
-                profilePictureUrl,title,bio,githubUrl,twitterUrl,linkedinUrl
+                profilePictureUrl,bio,githubUrl,twitterUrl,linkedinUrl
             } //key:value object
         });
         res.redirect('/auth/login');    

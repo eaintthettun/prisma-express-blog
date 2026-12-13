@@ -166,12 +166,12 @@ Here are the core dependencies used in this project:
     Create a .env file or use a .env.local template I have provided and fill necessary fields :
 
     DATABASE_URL="your_db_connection_string"
-    SESSION_SECRET="your_secret_key"
+    SECRET="your_secret_key"
 
     ## 📁 Example .env
 
         DATABASE_URL="postgresql://user:password@localhost:5432/your_db_name"
-        SESSION_SECRET="your_secret_key"
+        SECRET="your_secret_key"
 
 ---
 
