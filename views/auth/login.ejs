@@ -14,13 +14,17 @@
 }
 .parent {
     display: flex;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
     justify-content: center;
     flex-direction: column;
     align-items: center;
+    padding: 24px 16px;
 }
 h1{
-    margin-bottom:40px;
+    margin-bottom: 16px;
+    text-align: center;
 }
 .signin-parent-grid {
     display: flex;
@@ -28,13 +32,13 @@ h1{
     align-items: center;
     flex-direction: column;
     gap: 15px;
-    width: 450px;
-    height: 450px;
+    width: min(450px, 100%);
+    height: auto;
+    padding: 36px 28px;
     border-radius:15px;
     box-shadow: 0 0 4px  rgba(155, 245, 226, 0.7);
     box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.07);
-    transform:translateY(-10%);
-    margin-top:20px;
+    margin-top: 0;
 }
 .blog-logo-color-fill{
     background: rgb(56, 102, 92);
@@ -43,12 +47,13 @@ h1{
   padding: 2px 5px;
 }
 .signin-form {
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   height: auto;
   gap: 20px;
 }
 h2 {
-  margin-bottom: 40px;
+  margin-bottom: 24px;
   text-align: center;
 }
 .signin-form div {
@@ -56,7 +61,7 @@ h2 {
 }
 input {
   width: 100%;
-  padding: 15px 50px;
+  padding: 15px 48px;
   background: rgba(7, 7, 7, 0.07);
   border: none;
   outline: none;
@@ -112,7 +117,8 @@ input[type="password"]:hover {
     justify-content: center;
     align-items: center;
     margin-top: 15px;
-    width: 400px;
+    width: 100%;
+    max-width: 400px;
     gap: 20px;
 }
 svg {
@@ -133,6 +139,68 @@ svg:hover {
     align-items:center;
     gap: 10px;
     margin-top:20px;
+}
+
+@media (max-width: 480px) {
+  .parent {
+    justify-content: flex-start;
+    padding: 24px 12px;
+  }
+
+  .signin-parent-grid {
+    gap: 18px;
+    padding: 28px 20px;
+    border-radius: 12px;
+  }
+
+  .signin-form div {
+    margin-top: 12px;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  input {
+    padding: 14px 44px;
+  }
+
+  .login-btn {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .social-links label {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .social-links-icon {
+    gap: clamp(12px, 5vw, 20px);
+  }
+
+  .create-acc-section {
+    font-size: 1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 340px) {
+  .signin-parent-grid {
+    padding: 24px 14px;
+  }
+
+  .usernameSvg,
+  .passwordSvg {
+    left: 4%;
+    width: 22px;
+    height: 22px;
+  }
+
+  input {
+    padding-right: 12px;
+    padding-left: 40px;
+  }
 }
 </style>
   </head>
