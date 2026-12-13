@@ -13,9 +13,9 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@prisma/client": "^6.8.2",
+    "@prisma/client": "^6.19.3",
     "nodemon": "^3.1.14",
-    "prisma": "^6.7.0"
+    "prisma": "^6.19.3"
   },
   "dependencies": {
     "@faker-js/faker": "^9.7.0",
