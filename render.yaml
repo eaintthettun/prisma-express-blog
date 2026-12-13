@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: prisma-express-blog
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npx prisma generate
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET
+        generateValue: true

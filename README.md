@@ -177,17 +177,14 @@ Here are the core dependencies used in this project:
 
 4.  **Initialize Prisma Step by Step**
 
-    - npx prisma init(create prisma folder)
-    - npx prisma generate(read database url in .env file)
-    - npx prisma db push(this adds your database into cluster)
-    - npx prisma studio(prisma UI)
-    - npx prisma migrate dev --name init
+    - npx prisma generate
+    - npx prisma db push
 
 ---
 
 5.  ** Seed the database**
 
-    nodemon seed.js
+    npm run seed
 
 ---
 
@@ -229,3 +226,32 @@ Pull requests are welcome! If you’d like to contribute, please fork the reposi
 ## 📜 License
 
 This project is open-source and free to use for educational and personal purposes.
+
+## Free live demo: Supabase + Render
+
+This project includes a Render Blueprint (`render.yaml`) for a free native Node.js web service. 
+
+### 1. Create and seed the Supabase database
+
+1. Create a free Supabase project and open **Connect**.
+2. Copy the **Session pooler** connection string. Use the pooler URL for Prisma rather than the direct connection URL.
+3. Put that URL in `DATABASE_URL` in your local `.env` file. Back up the current local value first if you want to keep using your local PostgreSQL database. Do not put database credentials in `.env.local` or commit them to GitHub.
+4. From the project folder, run:
+
+   ```powershell
+   npx prisma generate
+   npx prisma db push
+   npm run seed
+   npm run dev
+   ```
+
+Use `db push` on this new, empty Supabase project because the checked-in migration is an older, incomplete snapshot of the current Prisma schema. The seed command adds six fictional authors, ten posts, categories, and topics; rerunning it updates those sample records without clearing other data.
+
+### 2. Deploy the web app to Render
+
+1. Push the project to GitHub if your latest changes are not there yet.
+2. In Render, choose **New > Blueprint** and connect this repository. Render reads `render.yaml` and configures the Free Node.js web service.
+3. When prompted, provide the same Supabase `DATABASE_URL`. Render generates `SECRET` automatically.
+4. Deploy and use the `onrender.com` URL shown in the Render dashboard.
+
+The free Render service sleeps after 15 minutes without traffic, so its first request after sleeping may take about a minute. Supabase Free may pause after a week of low activity and can be resumed from its dashboard. Files uploaded to the app are stored on Render's temporary filesystem; seeded cover images use public image URLs.
