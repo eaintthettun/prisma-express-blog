@@ -251,7 +251,7 @@ Use `db push` on this new, empty Supabase project because the checked-in migrati
 
 1. Push the project to GitHub if your latest changes are not there yet.
 2. In Render, choose **New > Blueprint** and connect this repository. Render reads `render.yaml` and configures the Free Node.js web service.
-3. When prompted, provide the same Supabase `DATABASE_URL`. Render generates `SECRET` automatically.
+3. When prompted, provide the Supabase `DATABASE_URL` (transaction pooler) and `DIRECT_URL` (session pooler). Render generates `SECRET` automatically.
 4. Deploy and use the `onrender.com` URL shown in the Render dashboard.
 
 The free Render service sleeps after 15 minutes without traffic, so its first request after sleeping may take about a minute. Supabase Free may pause after a week of low activity and can be resumed from its dashboard. Files uploaded to the app are stored on Render's temporary filesystem; seeded cover images use public image URLs.
