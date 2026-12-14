@@ -226,7 +226,9 @@ exports.showTopic=async(req,res)=>{
     }
 }  
 
+//this toggleFollow function is for both category and topic follows
 exports.toggleFollow=async(req,res)=>{
+        //topicToFollowId is used for both category and topic follows
         const topicToFollowId = parseInt(req.params.topicId); //this id is from ajax api ${topicId}
         const currentUserId = req.session.userId;
       
@@ -258,7 +260,7 @@ exports.toggleFollow=async(req,res)=>{
                   },
                 },
               });
-              const count = await prisma.category.count({
+              const count = await prisma.categoryFollow.count({
                 where: { id: topicToFollowId }
               });
               res.json({ followed: false, followersCount: count });

@@ -32,9 +32,9 @@ model User {
   linkedinUrl       String? // New: Social links
 
   posts              Post[] //user can write many posts
-  comments           Comment[]
+  comments           Comment[] //Comments given by this user
   likes              Like[] //Likes given by this user //join table
-  commentLikes       CommentLike[]
+  commentLikes       CommentLike[] //Comment likes given by this user
   followedTopics     TopicFollow[] //join table
   followedCategories CategoryFollow[] //join table
 
@@ -94,6 +94,8 @@ model Post {
   bookmarks  BookMark[] //post have many bookmarks
 }
 
+//m-m table between author and comment
+//who like the comment
 model CommentLike {
   id        Int     @id @default(autoincrement())
   author    User    @relation(fields: [authorId], references: [id], onDelete: Cascade) //which user like this comment
@@ -128,6 +130,7 @@ model Category {
   updatedAt  DateTime?        @updatedAt
 }
 
+//m-m table
 model CategoryFollow {
   id         Int      @id @default(autoincrement())
   userId     Int
@@ -156,6 +159,7 @@ model Topic {
 }
 
 //join table between Topic and User(m-m rs)
+//which user follows which topic
 model TopicFollow {
   id        Int      @id @default(autoincrement())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -167,6 +171,9 @@ model TopicFollow {
   @@unique([userId, topicId]) // prevent duplicate follows
 }
 
+//this Comment table stores both comment and nested reply under that comment
+//Nested reply has one parent id(parent comment)
+//only one level nested reply, not multi-level nested
 model Comment {
   id           Int           @id @default(autoincrement())
   content      String
@@ -180,7 +187,7 @@ model Comment {
   //for reply under comment //self referencing relationship one to many
   parentId Int?      @map("parent_id")
   parent   Comment?  @relation("CommentChildren", fields: [parentId], references: [id], onDelete: Cascade)
-  children Comment[] @relation("CommentChildren") // This defines the relation for nested comments
+  children Comment[] @relation("CommentChildren") // This defines the relation for one level nested comments
 }
 
 //npx prisma init

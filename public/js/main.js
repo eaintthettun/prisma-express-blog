@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function() {
     //AJAX handler for like unlike btn
 document.querySelectorAll('.like-btn').forEach(button => {
     button.addEventListener('click', async function () {
-      const postId = this.dataset.postId;
+      const postId = this.dataset.postId; //from data-post-id="<%= post.id %> in likeCommentBookmarkShare.ejs
       const likeCountElement = this.querySelector('.like-count');
       let currentCount = parseInt(likeCountElement.textContent);
 

@@ -8,7 +8,7 @@ This is a full-featured blogging platform built with **Express.js**, **Prisma**,
 
 https://prisma-express-blog.onrender.com/posts
 
-**Note:** Hosted on Render's free tiere. If the app has been idle, the initial page load may take ~50-60 seconds while the server wakes up.
+**Note:** Hosted on Render's free tier. If the app has been idle, the initial page load may take ~50-60 seconds while the server wakes up.
 
 ---
 

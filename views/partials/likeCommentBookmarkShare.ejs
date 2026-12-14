@@ -1,5 +1,4 @@
 <%
-    const likeCount = post._count.likes;
     const commentCount = post._count.comments;
     const authorProfilePic = post.author && post.author.profilePictureUrl ? post.author.profilePictureUrl : '/images/default-avatar.png';
     
@@ -24,10 +23,10 @@
                             <span class="like-count" style="font-size: 1rem; font-weight: 500;"><%= post.likeCount %></span>
                         </button>
                         <% } else { %>
-                        
+                        <!-- if there is login user -->
                         <button class="like-btn <%= post.likedByUser ? 'liked' : '' %>" data-post-id="<%= post.id %>">
                             <i class="bi bi-heart-fill"></i>
-                            <span class="like-count"><%= likeCount %></span>
+                            <span class="like-count"><%= post._count.likes %></span>
                         </button>
                     <% } %>
 
