@@ -13,9 +13,12 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.17.1",
     "@prisma/client": "^6.19.3",
     "nodemon": "^3.1.14",
-    "prisma": "^6.19.3"
+    "prisma": "^6.19.3",
+    "prisma-erd-generator": "^3.2.1",
+    "puppeteer": "^25.19.0"
   },
   "dependencies": {
     "@faker-js/faker": "^9.7.0",

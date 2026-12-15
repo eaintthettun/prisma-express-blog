@@ -93,9 +93,12 @@ https://prisma-express-blog.onrender.com/posts
 
 ## 📦 Project Structure
 
-![alt text](project structure.PNG)
+![alt text](project_structure.PNG)
 
 ---
+
+## ERD diagram
+![alt text](ERD.svg)
 
 ## 🛠 Development Tools & Dependencies
 
